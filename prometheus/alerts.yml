@@ -1,0 +1,12 @@
+groups:
+  - name: ml
+    rules:
+      - alert: UnusualServerBehavior
+        expr: (ml_anomaly_flag == 1) and on(server) (ml_data_ready == 1)
+        for: 1m
+        labels: {severity: warning}
+        annotations: {summary: 'Unusual behavior on {{ $labels.server }}'}
+      - alert: MLUnavailable
+        expr: up{job="ml"} == 0 or ml_data_ready == 0
+        for: 1m
+        labels: {severity: warning}

@@ -1,0 +1,276 @@
+{
+  "title": "Intelligent Server Monitoring (replay or live)",
+  "uid": "server-monitor",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "CPU utilization",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "prometheus",
+        "type": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "ml_current{server=~\"$server\",feature=\"cpu_util_pct\"} and on(server) (ml_data_ready == 1)",
+          "legendFormat": "{{server}} current"
+        },
+        {
+          "refId": "B",
+          "expr": "ml_forecast{server=~\"$server\",feature=\"cpu_util_pct\",lead_seconds=\"300\"} and on(server) (ml_data_ready == 1)",
+          "legendFormat": "{{server}} +5 min estimate (at issue time)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Memory utilization",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "prometheus",
+        "type": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "ml_current{server=~\"$server\",feature=\"mem_used_pct\"} and on(server) (ml_data_ready == 1)",
+          "legendFormat": "{{server}} current"
+        },
+        {
+          "refId": "B",
+          "expr": "ml_forecast{server=~\"$server\",feature=\"mem_used_pct\",lead_seconds=\"300\"} and on(server) (ml_data_ready == 1)",
+          "legendFormat": "{{server}} +5 min estimate (at issue time)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Network receive",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "prometheus",
+        "type": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Bps"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "ml_current{server=~\"$server\",feature=\"net_rx_bytes\"} and on(server) (ml_data_ready == 1)",
+          "legendFormat": "{{server}} current"
+        },
+        {
+          "refId": "B",
+          "expr": "ml_forecast{server=~\"$server\",feature=\"net_rx_bytes\",lead_seconds=\"300\"} and on(server) (ml_data_ready == 1)",
+          "legendFormat": "{{server}} +5 min estimate (at issue time)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Network transmit",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "prometheus",
+        "type": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Bps"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "ml_current{server=~\"$server\",feature=\"net_tx_bytes\"} and on(server) (ml_data_ready == 1)",
+          "legendFormat": "{{server}} current"
+        },
+        {
+          "refId": "B",
+          "expr": "ml_forecast{server=~\"$server\",feature=\"net_tx_bytes\",lead_seconds=\"300\"} and on(server) (ml_data_ready == 1)",
+          "legendFormat": "{{server}} +5 min estimate (at issue time)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Anomaly score",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "prometheus",
+        "type": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "ml_anomaly_score{server=~\"$server\"} and on(server) (ml_data_ready == 1)",
+          "legendFormat": "{{server}}"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Anomaly flag",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "prometheus",
+        "type": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "ml_anomaly_flag{server=~\"$server\"} and on(server) (ml_data_ready == 1)",
+          "legendFormat": "{{server}}"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Data readiness",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "prometheus",
+        "type": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "ml_data_ready{server=~\"$server\"}",
+          "legendFormat": "{{server}}"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Disk and system activity",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "prometheus",
+        "type": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Bps"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "ml_current{server=~\"$server\",feature=~\"disk_read_bytes|disk_write_bytes\"} and on(server) (ml_data_ready == 1)",
+          "legendFormat": "{{server}} {{feature}}"
+        }
+      ]
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "server",
+        "type": "query",
+        "datasource": {
+          "uid": "prometheus",
+          "type": "prometheus"
+        },
+        "query": "label_values(ml_data_ready, server)",
+        "includeAll": true,
+        "multi": true,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "step_seconds": 15,
+  "features": {
+    "cpu_util_pct": "100 * (1 - avg by (server) (rate(node_cpu_seconds_total{mode=\"idle\"}[1m])))",
+    "cpu_iowait_pct": "100 * avg by (server) (rate(node_cpu_seconds_total{mode=\"iowait\"}[1m]))",
+    "load1": "node_load1",
+    "mem_used_pct": "100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)",
+    "swap_used_bytes": "node_memory_SwapTotal_bytes - node_memory_SwapFree_bytes",
+    "net_rx_bytes": "sum by (server) (rate(node_network_receive_bytes_total{device!~\"lo|docker.*|br-.*|veth.*\"}[1m]))",
+    "net_tx_bytes": "sum by (server) (rate(node_network_transmit_bytes_total{device!~\"lo|docker.*|br-.*|veth.*\"}[1m]))",
+    "net_rx_packets": "sum by (server) (rate(node_network_receive_packets_total{device!~\"lo|docker.*|br-.*|veth.*\"}[1m]))",
+    "net_tx_packets": "sum by (server) (rate(node_network_transmit_packets_total{device!~\"lo|docker.*|br-.*|veth.*\"}[1m]))",
+    "net_drops": "sum by (server) (rate(node_network_receive_drop_total{device!~\"lo|docker.*|br-.*|veth.*\"}[1m]) + rate(node_network_transmit_drop_total{device!~\"lo|docker.*|br-.*|veth.*\"}[1m]))",
+    "disk_read_bytes": "sum by (server) (rate(node_disk_read_bytes_total[1m]))",
+    "disk_write_bytes": "sum by (server) (rate(node_disk_written_bytes_total[1m]))",
+    "disk_io_time": "sum by (server) (rate(node_disk_io_time_seconds_total[1m]))",
+    "ctx_switches": "rate(node_context_switches_total[1m])",
+    "tcp_established": "node_netstat_Tcp_CurrEstab",
+    "procs_running": "node_procs_running",
+    "app_cpu_cores": "sum by (server) (rate(container_cpu_usage_seconds_total{name=~\".*-app-.*\"}[1m]))",
+    "app_mem_bytes": "sum by (server) (container_memory_working_set_bytes{name=~\".*-app-.*\"})"
+  },
+  "fault_labels": {
+    "fault_cpu": "max by (server) (fault_active{fault_type=\"cpu\"})",
+    "fault_memory": "max by (server) (fault_active{fault_type=\"memory\"})",
+    "fault_io": "max by (server) (fault_active{fault_type=\"io\"})",
+    "fault_app_crash": "max by (server) (fault_active{fault_type=\"app_crash\"})"
+  }
+}

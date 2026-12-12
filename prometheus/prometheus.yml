@@ -1,0 +1,21 @@
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - alerts.yml
+
+scrape_configs:
+
+  - job_name: "ml"
+    static_configs:
+      - targets:
+          - "ml:8000"
+
+  - job_name: "node"
+    static_configs:
+      - targets:
+          - "192.168.252.2:9100"
+        labels:
+          server: "server1"
